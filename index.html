@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Portfolio</title>
 
-  <!-- Google Font -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
 
   <style>
@@ -49,12 +48,11 @@
       padding-bottom: 3px;
     }
 
-    /* Hero Section */
+    /* Hero */
     .hero {
       height: 100vh;
       display: flex;
       align-items: center;
-      justify-content: space-between;
       padding: 0 60px;
       position: relative;
     }
@@ -63,7 +61,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(to right, rgba(11,15,20,0.9) 40%, rgba(11,15,20,0.2) 70%);
+      background: linear-gradient(to right, rgba(11,15,20,0.9) 50%, rgba(11,15,20,0.1) 80%);
       z-index: 1;
     }
 
@@ -91,16 +89,20 @@
       padding-bottom: 4px;
     }
 
+    /* 👉 縮小後的人像卡片 */
     .hero-img {
       position: absolute;
-      right: 0;
-      top: 0;
-      width: 55%;
-      height: 100%;
+      right: 60px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 320px;
+      height: 420px;
       background: url('me.jpg') center/cover no-repeat;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      z-index: 2;
     }
 
-    /* Section */
     section {
       padding: 100px 60px;
       max-width: 1000px;
@@ -127,22 +129,24 @@
       font-size: 14px;
     }
 
-    /* Responsive */
+    /* 手機版 */
     @media (max-width: 768px) {
       .hero {
         flex-direction: column;
         justify-content: center;
+        text-align: center;
       }
 
       .hero-img {
         position: static;
-        width: 100%;
+        transform: none;
+        width: 220px;
         height: 300px;
-        margin-top: 20px;
+        margin-top: 30px;
       }
 
       .hero::before {
-        background: rgba(11,15,20,0.8);
+        background: rgba(11,15,20,0.85);
       }
     }
   </style>
@@ -171,15 +175,14 @@
   <section>
     <h3>關於我</h3>
     <p>
-      這裡可以簡單介紹你自己，例如你的技能、專長與經驗。
-      可以寫設計、工程、學生或任何你想呈現的角色。
+      這裡可以介紹你的背景、技能、興趣與專長，讓別人快速了解你是誰。
     </p>
   </section>
 
   <!-- Work -->
   <section id="work" class="work">
     <h3>我的作品</h3>
-    <p>點擊下方連結查看完整作品集：</p>
+    <p>點擊下方查看完整作品：</p>
     <a href="work.pdf" target="_blank">下載 / 查看 PDF</a>
   </section>
 
