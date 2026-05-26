@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: #0b0f14;
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    header {
+      position: absolute;
+      width: 100%;
+      top: 0;
+      left: 0;
+      padding: 20px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+    }
+
+    header h1 {
+      font-size: 14px;
+      letter-spacing: 2px;
+      font-weight: 400;
+    }
+
+    header a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.5);
+      padding-bottom: 3px;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 60px;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(11,15,20,0.9) 40%, rgba(11,15,20,0.2) 70%);
+      z-index: 1;
+    }
+
+    .hero-text {
+      max-width: 500px;
+      z-index: 2;
+    }
+
+    .hero-text h2 {
+      font-size: 42px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .hero-text p {
+      color: #bbb;
+      margin-bottom: 25px;
+    }
+
+    .hero-text a {
+      color: #fff;
+      text-decoration: none;
+      border-bottom: 1px solid #fff;
+      padding-bottom: 4px;
+    }
+
+    .hero-img {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 55%;
+      height: 100%;
+      background: url('me.jpg') center/cover no-repeat;
+    }
+
+    /* Section */
+    section {
+      padding: 100px 60px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    h3 {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .work a {
+      display: inline-block;
+      margin-top: 10px;
+      color: #fff;
+      border-bottom: 1px solid #fff;
+      text-decoration: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px;
+      color: #666;
+      font-size: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .hero-img {
+        position: static;
+        width: 100%;
+        height: 300px;
+        margin-top: 20px;
+      }
+
+      .hero::before {
+        background: rgba(11,15,20,0.8);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <h1>YOUR NAME</h1>
+    <a href="#work">VIEW WORK</a>
+  </header>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-text">
+      <h2>MODERN PORTFOLIO<br>FOR YOUR CAREER</h2>
+      <p>展示你的專業、作品與個人特色，讓機會找到你。</p>
+      <a href="work.pdf" target="_blank">查看作品集</a>
+    </div>
+
+    <div class="hero-img"></div>
+  </div>
+
+  <!-- About -->
+  <section>
+    <h3>關於我</h3>
+    <p>
+      這裡可以簡單介紹你自己，例如你的技能、專長與經驗。
+      可以寫設計、工程、學生或任何你想呈現的角色。
+    </p>
+  </section>
+
+  <!-- Work -->
+  <section id="work" class="work">
+    <h3>我的作品</h3>
+    <p>點擊下方連結查看完整作品集：</p>
+    <a href="work.pdf" target="_blank">下載 / 查看 PDF</a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    © 2026 Your Name. All rights reserved.
+  </footer>
+
+</body>
+</html>
