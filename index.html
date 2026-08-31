@@ -1,195 +1,197 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Portfolio</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人介紹｜科技風</title>
 
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #0d0f1b;
+            color: #e4e6eb;
+            overflow-x: hidden;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px),
+                radial-gradient(circle at 20% 30%, rgba(0,140,255,0.15), transparent 70%),
+                radial-gradient(circle at 80% 70%, rgba(255,0,140,0.12), transparent 60%);
+            background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%;
+        }
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Inter', sans-serif;
-    }
+        .container {
+            width: 85%;
+            max-width: 1100px;
+            margin: 60px auto;
+        }
 
-    body {
-      background: #0b0f14;
-      color: #fff;
-      line-height: 1.6;
-    }
+        .profile-card {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(15px);
+            border-radius: 18px;
+            padding: 35px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+        }
 
-    /* Navbar */
-    header {
-      position: absolute;
-      width: 100%;
-      top: 0;
-      left: 0;
-      padding: 20px 60px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      z-index: 10;
-    }
+        .profile-img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(0,200,255,0.5);
+            box-shadow: 0 0 25px rgba(0,200,255,0.35);
+        }
 
-    header h1 {
-      font-size: 14px;
-      letter-spacing: 2px;
-      font-weight: 400;
-    }
+        .hello-title {
+            font-size: 34px;
+            margin: 0;
+            background: linear-gradient(90deg, #00eaff, #ff56ff);
+            -webkit-background-clip: text;
+            color: transparent;
+            font-weight: 700;
+        }
 
-    header a {
-      color: #fff;
-      text-decoration: none;
-      font-size: 14px;
-      border-bottom: 1px solid rgba(255,255,255,0.5);
-      padding-bottom: 3px;
-    }
+        .description {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #d6d8dd;
+            margin-top: 10px;
+        }
 
-    /* Hero */
-    .hero {
-      height: 100vh;
-      display: flex;
-      align-items: center;
-      padding: 0 60px;
-      position: relative;
-    }
+        .work-section {
+            margin-top: 70px;
+            text-align: center;
+        }
 
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to right, rgba(11,15,20,0.9) 50%, rgba(11,15,20,0.1) 80%);
-      z-index: 1;
-    }
+        .work-title {
+            font-size: 30px;
+            margin-bottom: 35px;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, #00eaff, #ff56ff);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
 
-    .hero-text {
-      max-width: 500px;
-      z-index: 2;
-    }
+        .btn {
+            padding: 14px 35px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            border: 2px solid #00eaff;
+            color: #00eaff;
+            transition: 0.25s;
+            box-shadow: 0 0 10px rgba(0,234,255,0.4);
+        }
 
-    .hero-text h2 {
-      font-size: 42px;
-      font-weight: 600;
-      letter-spacing: 2px;
-      margin-bottom: 20px;
-    }
+        .btn:hover {
+            background-color: #00eaff;
+            color: #0d0f1b;
+            box-shadow: 0 0 25px rgba(0,234,255,0.9);
+            transform: translateY(-3px);
+        }
 
-    .hero-text p {
-      color: #bbb;
-      margin-bottom: 25px;
-    }
+        .work-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+        }
 
-    .hero-text a {
-      color: #fff;
-      text-decoration: none;
-      border-bottom: 1px solid #fff;
-      padding-bottom: 4px;
-    }
+        .links-section {
+            margin-top: 60px;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
 
-    /* 👉 縮小後的人像卡片 */
-    .hero-img {
-      position: absolute;
-      right: 60px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 320px;
-      height: 420px;
-      background: url('me.jpg') center/cover no-repeat;
-      border-radius: 16px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
-      z-index: 2;
-    }
+        .link-box {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 20px;
+            border-radius: 14px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
 
-    section {
-      padding: 100px 60px;
-      max-width: 1000px;
-      margin: auto;
-    }
+        iframe {
+            width: 100%;
+            height: 260px;
+            border-radius: 10px;
+        }
 
-    h3 {
-      font-size: 24px;
-      margin-bottom: 20px;
-    }
+        .ext-link {
+            display: block;
+            margin-top: 12px;
+            color: #00eaff;
+            text-decoration: none;
+            font-size: 18px;
+        }
 
-    .work a {
-      display: inline-block;
-      margin-top: 10px;
-      color: #fff;
-      border-bottom: 1px solid #fff;
-      text-decoration: none;
-    }
-
-    footer {
-      text-align: center;
-      padding: 40px;
-      color: #666;
-      font-size: 14px;
-    }
-
-    /* 手機版 */
-    @media (max-width: 768px) {
-      .hero {
-        flex-direction: column;
-        justify-content: center;
-        text-align: center;
-      }
-
-      .hero-img {
-        position: static;
-        transform: none;
-        width: 220px;
-        height: 300px;
-        margin-top: 30px;
-      }
-
-      .hero::before {
-        background: rgba(11,15,20,0.85);
-      }
-    }
-  </style>
+    </style>
 </head>
 
 <body>
 
-  <!-- Navbar -->
-  <header>
-    <h1>YOUR NAME</h1>
-    <a href="#work">VIEW WORK</a>
-  </header>
+    <div class="container">
 
-  <!-- Hero -->
-  <div class="hero">
-    <div class="hero-text">
-      <h2>MODERN PORTFOLIO<br>FOR YOUR CAREER</h2>
-      <p>展示你的專業、作品與個人特色，讓機會找到你。</p>
-      <a href="work.pdf" target="_blank">查看作品集</a>
+        <div class="profile-card">
+            <img src="me.jpg" alt="個人照片" class="profile-img">
+
+            <div>
+                <h1 class="hello-title">Hello~</h1>
+                <p class="description"><strong>作者：洪翊軒</strong><br><strong>科系：外語</strong></p>
+                <p class="description">
+                    我對語言學習、跨文化交流與外語應用有高度興趣，
+                    目前正朝外語相關領域為目標努力準備。希望未來能在外語領域累積扎實的語言能力，
+                    參與更多學習與交流，例如語言實務、跨文化交流與國際溝通應用，並持續在外語的世界中探索成長。
+                </p>
+            </div>
+        </div>
+
+        <div class="links-section">
+            <div class="link-box">
+                <h3>外語相關影片</h3>
+                <!-- 四個影片（可替換成您偏好的影片 ID） -->
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                    <iframe src="https://www.youtube.com/embed/l5cx49nSZYA" allowfullscreen style="height:120px;"></iframe>
+                    <iframe src="https://www.youtube.com/embed/xP8-XXvhIIs" allowfullscreen style="height:120px;"></iframe>
+                    <iframe src="https://www.youtube.com/embed/uIxAtkYWN8Y" allowfullscreen style="height:120px;"></iframe>
+                    <iframe src="https://www.youtube.com/embed/6oQjQptEERs" allowfullscreen style="height:120px;"></iframe>
+                </div>
+                <a class="ext-link" href="https://www.youtube.com/%40thuee6057" target="_blank">更多影片：外語相關影片</a>
+            </div>
+
+            <div class="link-box">
+                <h3>與外語相關的官方網站</h3>
+                <a class="ext-link" href="https://ee.thu.edu.tw/" target="_blank">系所資訊 - 外語相關科系</a>
+                <a class="ext-link" href="https://eng.thu.edu.tw/" target="_blank">外語學習資訊</a>
+                <a class="ext-link" href="https://recruit.thu.edu.tw/" target="_blank">招生資訊 - 東海大學招生管道總覽</a>
+                <a class="ext-link" href="https://www.thu.edu.tw/" target="_blank">東海大學校首頁</a>
+            </div>
+        </div>
+<div class="link-box">
+                <h3>外語相關資訊</h3>
+                <a class="ext-link" href="https://ee.thu.edu.tw/" target="_blank">前往外語相關網站</a>
+            </div>
+        </div>
+
+        <div class="work-section">
+            <h2 class="work-title">我的作品</h2>
+
+            <div class="work-buttons">
+                <a class="btn" href="work1.pdf" target="_blank">作品 1</a>
+                <a class="btn" href="work2.pdf" target="_blank">作品 2</a>
+                <a class="btn" href="work3.pdf" target="_blank">作品 3</a>
+            </div>
+        </div>
+
     </div>
-
-    <div class="hero-img"></div>
-  </div>
-
-  <!-- About -->
-  <section>
-    <h3>關於我</h3>
-    <p>
-      這裡可以介紹你的背景、技能、興趣與專長，讓別人快速了解你是誰。
-    </p>
-  </section>
-
-  <!-- Work -->
-  <section id="work" class="work">
-    <h3>我的作品</h3>
-    <p>點擊下方查看完整作品：</p>
-    <a href="work.pdf" target="_blank">下載 / 查看 PDF</a>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    © 2026 Your Name. All rights reserved.
-  </footer>
 
 </body>
 </html>
